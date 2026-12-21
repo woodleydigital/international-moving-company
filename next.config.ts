@@ -47,6 +47,7 @@ const config: NextConfig = {
       "'self'",
       "https://removalstonz.com",
       "https://*.removalstonz.com",
+      "https://removalstonz.vercel.app",
       ...(process.env.EMBED_FRAME_ANCESTORS ?? "").split(/\s+/).filter(Boolean),
     ];
     return [{

@@ -23,7 +23,14 @@ export function EmbeddedEnquiry(props: { origin?: EnquirySource; initialDestinat
     const observer = new ResizeObserver(report);
     observer.observe(shell);
     report();
-    return () => observer.disconnect();
+    // The host asks "are you there?" once the frame has loaded. Answering means
+    // a height sent before the host was listening is never lost, and lets the
+    // host tell a working form from an error page.
+    const answer = (event: MessageEvent) => {
+      if (event.source === window.parent && event.data?.source === "imc-enquiry-host") report();
+    };
+    window.addEventListener("message", answer);
+    return () => { observer.disconnect(); window.removeEventListener("message", answer); };
   }, []);
 
   return <QuoteForm {...props} onSent={() => post({ type: "sent" })} />;
